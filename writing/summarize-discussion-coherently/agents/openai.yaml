@@ -1,4 +1,4 @@
 interface:
   display_name: "Summarize Discussion Coherently"
   short_description: "Turn discussions into clear standalone documents"
-  default_prompt: "Use $summarize-discussion-coherently to synthesize this discussion into a self-contained document with a clear conclusion, supporting reasoning, and appropriate visual structure."
+  default_prompt: "Use $summarize-discussion-coherently to synthesize this discussion into a self-contained document with enough context for a new reader, a clear outcome and rationale, and appropriate visual structure."
