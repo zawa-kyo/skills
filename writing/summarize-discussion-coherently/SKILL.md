@@ -5,26 +5,28 @@ description: Turn a discussion, research conversation, or scattered notes into a
 
 # Summarize Discussion Coherently
 
-## 1. Decide what the reader needs
+## 1. Establish the reader's context
 
-- Identify the document's purpose, intended reader, scope, and level of abstraction from the request and discussion. Ask brief clarifying questions only when missing context would change the result.
+- Identify the document's purpose, intended reader, scope, and level of abstraction from the request and discussion. Determine what a reader without the conversation needs to know to understand why the topic matters. Ask brief clarifying questions only when missing context would change the result.
 - Use Diátaxis to separate explanation (understanding and rationale), how-to (completing a task), reference (looking up facts), and tutorial (learning through practice). Default to explanation for a report meant to preserve understanding unless the user asks for another format. Keep implementation details out of conceptual explanations unless the reader needs them to follow the conclusion.
 
 ## 2. Reconstruct the discussion
 
-- Group content by question, reasoning, and outcome rather than chronology, unless sequence matters. Keep the conclusion along with the purpose, constraints, alternatives, and trade-offs behind it.
-- Distinguish agreed decisions from proposals, assumptions, and open questions. Include next steps only when the discussion supports them and they are useful. Do not invent details to fill gaps in incomplete notes; flag uncertainty instead.
-- Write for a reader who was not in the conversation. Explain referenced context, and omit or generalize private, machine-specific, or irrelevant details. Keep exact identifiers, file paths, and source links when the reader needs them to understand, verify, or act.
-- Keep sibling sections at a similar level of abstraction without repeating points across them. Use direct headings and concise prose, and split out detailed procedures or specifications when helpful.
+- Extract the current conclusions, the problem or question that prompted the discussion, and the constraints, alternatives, evidence, and trade-offs that connect them. Organize by question and outcome rather than by chronology, unless sequence itself matters.
+- Distinguish agreed decisions from proposals, assumptions, and open questions. Include next steps only when supported and useful. Do not invent details to fill gaps; flag uncertainty instead.
 
-## 3. Present and review
+## 3. Design the document before drafting
 
-Use visual elements when they clarify the text:
+- Plan the reading order and what each section should help the reader understand. Establish the problem and motivation before presenting a conclusion that depends on them. For decision-oriented explanations, separate the current conclusion from the reasoning that supports it; adapt the structure to the document's purpose rather than imposing a fixed template.
+- Choose the simplest representation that helps the reader understand each kind of information while planning, rather than adding visuals as decoration after drafting:
+  - Mermaid for architecture, relationships, flows, or sequences.
+  - Markdown tables for comparisons across common criteria or mappings.
+  - Prose for context, reasoning, and trade-offs.
+  - GitHub Markdown alerts (such as `> [!TIP]` and `> [!IMPORTANT]`) for key takeaways or advice when the target renderer supports them.
+- Give each section a distinct role at a consistent level of abstraction. If new discussion changes the conclusion or its grounds, reconsider the outline as a whole rather than appending new findings to the old structure.
 
-- Mermaid for architecture, relationships, flows, or sequences.
-- Markdown tables for comparisons or mappings.
-- GitHub Markdown alerts (such as `> [!TIP]` and `> [!IMPORTANT]`) for key takeaways or advice when the target renderer supports them.
+## 4. Draft and test for understanding
 
-Skip decorative visuals, repeated prose, and empty boilerplate sections. Return the output in the requested language and format; do not create or publish a file unless the user asks for it.
-
-Before finishing, check that someone without the original conversation can explain the main conclusion and how the reasoning supports it. Verify source accuracy, consistent abstraction, relevance, and readability, and trim any gaps or extra detail.
+- Explain necessary context, keep identifiers, paths, and source links needed for understanding, verification, or action, and omit or generalize private, machine-specific, or irrelevant details. Use direct headings and concise prose; separate detailed procedures or specifications when helpful. Avoid repeating information between text and visuals or including empty boilerplate.
+- Review the draft on its own: can a reader explain what prompted the discussion, what emerged from it, and why the reasoning supports that outcome? For a substantial document, use an independent reader without the original conversation if available and appropriate. Revise the structure if answers depend on missing context; verify source accuracy, relevance, abstraction, and the clarity of any visuals.
+- Return the output in the requested language and format; do not create or publish a file unless the user asks for it.
